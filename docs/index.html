@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Awesome LLM Apps</title>
+  <style>
+    :root { --bg:#0b0f17; --card:#131a26; --text:#eef2f7; --muted:#9fb0c7; --accent:#ff6a2b; --border:#253146; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:1020px; margin:0 auto; padding:32px 20px 64px; }
+    .hero { border:1px solid var(--border); border-radius:16px; padding:36px 28px; background:linear-gradient(135deg,#171f2e,#0e1420); }
+    .badge { display:inline-block; font-size:12px; padding:6px 10px; border-radius:999px; background:rgba(255,106,43,.15); color:#ff9a6c; border:1px solid rgba(255,106,43,.35); }
+    h1 { margin:14px 0 8px; font-size:40px; letter-spacing:-.02em; }
+    .sub { color:var(--muted); margin:0 0 18px; font-size:16px; }
+    .links a { color:var(--text); margin-right:16px; text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:2px; }
+    h2 { margin:32px 0 14px; font-size:22px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+    .card { border:1px solid var(--border); background:var(--card); border-radius:14px; padding:18px; }
+    .card h3 { margin:0 0 6px; font-size:18px; }
+    .card p { margin:0 0 12px; color:var(--muted); font-size:14px; }
+    .pill { font-size:12px; color:#cbd5e1; background:#1e293b; padding:4px 8px; border-radius:6px; display:inline-block; }
+    .box { border:1px solid var(--border); background:var(--card); border-radius:14px; padding:18px; }
+    pre { margin:10px 0 0; padding:12px; background:#090d14; border-radius:10px; overflow:auto; color:#e2e8f0; font-size:13px; }
+    .sim { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; }
+    input { flex:1; min-width:220px; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:#090d14; color:var(--text); }
+    button { padding:10px 14px; border-radius:8px; border:0; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+    #out { margin-top:10px; color:#cbd5e1; font-size:14px; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <span class="badge">150K GitHub Stars Style Showcase</span>
+      <h1>Awesome LLM Apps</h1>
+      <p class="sub">AI agents, skills, and RAG apps built with Gemini, OpenAI GPT, Claude and open-source models. 100% free and open source. Clone it, ship it, sell it.</p>
+      <div class="links">
+        <a href="#featured">Featured projects</a>
+        <a href="#run">Run one now</a>
+        <a href="https://github.com/onk867472-debug/awesome" target="_blank" rel="noreferrer">Repository</a>
+      </div>
+    </section>
+
+    <h2 id="featured">Featured projects</h2>
+    <div class="grid">
+      <article class="card"><h3>ExcaliFlow Live</h3><p>You talk. It draws.</p><span class="pill">ExcaliFlow.Live</span></article>
+      <article class="card"><h3>Insurance Claim Live Agent Team</h3><p>From call to claim.</p><span class="pill">Insurance.Claim.Live.Agent.Team</span></article>
+      <article class="card"><h3>Open Capture</h3><p>Your PR, in motion.</p><span class="pill">Open.Capture</span></article>
+      <article class="card"><h3>Self-Improving Agent Skills</h3><p>Test. Tweak. Repeat.</p><span class="pill">Self-Improving.Agent.Skills</span></article>
+      <article class="card"><h3>OpenBot Proactive AI Agent</h3><p>open-source GrokBot-style agent</p><span class="pill">OpenBot.Proactive.AI.Agent</span></article>
+      <article class="card"><h3>Always-on HN Briefing Agent</h3><p>Hacker News before coffee.</p><span class="pill">Always-on.HN.Briefing.Agent</span></article>
+    </div>
+
+    <h2 id="run">Run one now</h2>
+    <div class="box">
+      <div>Install Project Graveyard for your coding agent:</div>
+      <pre>npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard</pre>
+      <div class="sim">
+        <input id="q" placeholder="Coba simulasi prompt agent (contoh: buatkan ringkasan HN)..." />
+        <button id="send" type="button">Simulate</button>
+      </div>
+      <div id="out"></div>
+    </div>
+  </div>
+  <script>
+    const q = document.getElementById("q");
+    const out = document.getElementById("out");
+    document.getElementById("send").addEventListener("click", () => {
+      const val = q.value.trim();
+      out.textContent = val
+        ? `[Local Preview Mode] Agent queued: "${val}". Connect an API key in your backend/Codespaces for live LLM calls.`
+        : "Masukkan prompt terlebih dahulu.";
+    });
+  </script>
+</body>
+</html>
